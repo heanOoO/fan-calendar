@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sungchan & Sohee Archive</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f8f6fb;
+      color: #222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      margin: 10px 0 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .date {
+      font-weight: bold;
+      color: #7c3aed;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      margin: 3px 4px 3px 0;
+    }
+
+    .tag.sungchan {
+      background: #fff3c4;
+      color: #9a6b00;
+    }
+
+    .tag.sohee {
+      background: #e8ddff;
+      color: #6d28d9;
+    }
+
+    .tag.other {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: #2563eb;
+      word-break: break-all;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 10px;
+    }
+
+    .close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      color: white;
+      font-size: 34px;
+      z-index: 101;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sungchan & Sohee Archive</h1>
+  <div class="subtitle">成灿 × 昭熙 物料记录</div>
+  <div id="list"></div>
+
+  <div class="modal" id="modal">
+    <span class="close" onclick="closeImage()">×</span>
+    <img id="modalImage" src="" alt="大图">
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const list = document.getElementById("list");
+
+    function getMemberClass(member) {
+      if (member === "成灿") return "sungchan";
+      if (member === "昭熙") return "sohee";
+      return "other";
+    }
+
+    entries.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const memberTags = item.members.map(member => {
+        return `<span class="tag ${getMemberClass(member)}">${member}</span>`;
+      }).join("");
+
+      const otherTags = `
+        <span class="tag other">${item.type}</span>
+        <span class="tag other">${item.platform}</span>
+      `;
+
+      const images = item.images.map(src => {
+        return `<img src="${src}" onclick="openImage('${src}')" alt="${item.title}">`;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="date">${item.date}</div>
+        <div class="title">${item.title}</div>
+        <div class="tags">
+          ${memberTags}
+          ${otherTags}
+        </div>
+        ${images}
+        <div>来源：<a href="${item.link}" target="_blank">${item.link}</a></div>
+      `;
+
+      list.appendChild(card);
+    });
+
+    function openImage(src) {
+      document.getElementById("modalImage").src = src;
+      document.getElementById("modal").classList.add("show");
+    }
+
+    function closeImage() {
+      document.getElementById("modal").classList.remove("show");
+    }
+
+    document.getElementById("modal").addEventListener("click", function(e) {
+      if (e.target === this) closeImage();
+    });
+  </script>
+</body>
+</html>
